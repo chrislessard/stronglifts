@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 160" fill="#222822" stroke="#a0be73" stroke-width="1.2">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 160" fill="#cce3ff" stroke="#2474df" stroke-width="1.2">
 <defs>
-<linearGradient id="edge" x2="0" y2="1"><stop stop-color="#a4c877"/><stop offset=".3" stop-color="#394432"/><stop offset=".74" stop-color="#293228"/><stop offset="1" stop-color="#7c965a"/></linearGradient>
+<linearGradient id="edge" x2="0" y2="1"><stop stop-color="#edf7ff"/><stop offset=".3" stop-color="#93c4ff"/><stop offset=".74" stop-color="#569cfa"/><stop offset="1" stop-color="#b8d9ff"/></linearGradient>
 <g id="plate">
 <path fill="url(#edge)" d="M0 -68H15A44 68 0 0 1 15 68H0Z"/>
 <ellipse rx="44" ry="68"/><ellipse rx="39" ry="61"/>
-<ellipse rx="31" ry="49" stroke="#657a4b"/><ellipse rx="15" ry="24" fill="url(#edge)"/>
+<ellipse rx="31" ry="49" stroke="#80b6ff"/><ellipse rx="15" ry="24" fill="url(#edge)"/>
 <ellipse rx="12" ry="20"/>
 <path stroke-width="4" stroke-linecap="round" d="M-13 -34Q0 -45 14 -34M-13 34Q0 45 14 34"/>
 </g></defs>
@@ -13,5 +13,5 @@
 <use href="#plate" x="42"/><use href="#plate" x="21"/><use href="#plate"/>
 <path fill="url(#edge)" d="M-90 -10H0A6 10 0 0 1 0 10H-90Z"/>
 <ellipse cx="-90" rx="6" ry="10"/><ellipse cx="-90" rx="3" ry="6"/>
-<path d="M-78 -9v18M-74 -9v18M-70 -9v18M-66 -9v18" stroke="#546342"/>
+<path d="M-78 -9v18M-74 -9v18M-70 -9v18M-66 -9v18" stroke="#387fdc"/>
 </g></svg>
