@@ -13,7 +13,14 @@ test("small screens, settings, one set, rack, chart, offline resume", async ({
   p.on("requestfailed", (r) => console.log(r.url(), r.failure()));
   await p.goto("/");
   await expect(p.locator("h1")).toHaveText("Workout A");
+  await expect(p.locator(".charts")).toHaveCount(0);
+  await expect(button(p, "Session log")).toHaveCount(0);
   await p.screenshot({ path: info.outputPath("home.png") });
+  await tap(p, "History");
+  await expect(p.locator("h1")).toHaveText("Workout history");
+  await expect(p.locator("article")).toHaveCount(5);
+  await p.screenshot({ path: info.outputPath("history.png") });
+  await tap(p, "‹ Home");
   await p.setViewportSize({ width: 320, height: 568 });
   expect(await p.evaluate(() => document.body.scrollWidth)).toBe(320);
   await tap(p, "Settings");
@@ -44,10 +51,12 @@ test("small screens, settings, one set, rack, chart, offline resume", async ({
   await tap(p, "Save");
   await p.locator(".choice").nth(2).click();
   await tap(p, "✓ Complete workout");
+  await tap(p, "History");
   await expect(p.locator("circle")).toHaveCount(1);
   await p.locator(".plot button").click();
   await expect(p.locator("dialog")).toContainText("10 lb/side (65 lb total)");
   await tap(p, "Close");
+  await tap(p, "‹ Home");
   await tap(p, "Start workout");
   await expect(p.locator(".rack").first()).toContainText("Unknown (~14)");
   await tap(p, "× Abort workout");
@@ -89,13 +98,11 @@ test("one-off accessory, export, invalid import and restore", async ({
   const download = p.waitForEvent("download");
   await tap(p, "Export JSON");
   const path = await (await download).path();
-  await p
-    .locator("#file")
-    .setInputFiles({
-      name: "bad.json",
-      mimeType: "application/json",
-      buffer: Buffer.from("{}"),
-    });
+  await p.locator("#file").setInputFiles({
+    name: "bad.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{}"),
+  });
   await expect(p.locator("dialog")).toContainText("Nothing changed");
   await tap(p, "Close");
   await tap(p, "× Abort workout");
@@ -218,6 +225,7 @@ test("failed transaction retains draft, retry commits once", async ({
   await expect(p.locator("dialog")).toContainText("Changes not saved");
   await expect(p.locator("main h1")).toHaveText("Workout B");
   await tap(p, "Retry save");
+  await tap(p, "History");
   await tap(p, "Session log");
   await expect(p.locator("dialog h3")).toHaveCount(1);
 });

@@ -40,7 +40,7 @@ export const dateLabel = (s: string) =>
     month: "short",
     day: "numeric",
   });
-function charts(d: Data, offset: number) {
+export function historyScreen(d: Data, offset: number) {
   const weeks = Array.from({ length: 5 }, (_, i) => week(offset + 4 - i));
   const rows = basics
     .map((_, n) => {
@@ -81,30 +81,19 @@ function charts(d: Data, offset: number) {
  ${!nums.length ? "<small>No sets logged</small>" : ""}</div></div></article>`;
     })
     .join("");
-  return `<div class=row><h2>Workout history</h2>${btn("log", "Session log", "quiet")}</div><section class=charts>
+  return `<header>${btn("home", "‹ Home", "quiet")}${btn("log", "Session log", "pill")}</header>
+ <h1>Workout history</h1><section class=charts>
  <div class=row>${btn("older", "‹", "arrow", 'aria-label="Earlier weeks"')}<small>lb/side (total)</small>${btn("newer", "›", "arrow", 'aria-label="Later weeks" ' + (!offset ? "disabled" : ""))}</div>
  <div class=weeks><span>Week</span>${weeks.map((w) => "<span>" + dateLabel(w) + "</span>").join("")}</div>${rows}</section>`;
 }
-export function home(d: Data, offset: number) {
+export function home(d: Data) {
   const l = suggest(d);
-  return `<header><div class=brand><img width=32 height=32 src="/icon-192.png" alt="">StrongLifts</div>${btn("settings", "Settings", "pill")}</header>
+  return `<header><div class=brand><img width=32 height=32 src="/icon-192.png" alt="">StrongLifts</div><nav>${btn("history", "History", "pill")}${btn("settings", "Settings", "pill")}</nav></header>
+ <div class=start-panel>
  <section class=hero><div class=eyebrow>Up next</div><h1>Workout <em>${l}</em></h1>
  <p>${d.templates[l].map((r) => esc(d.exercises.find((e) => e.id === r.id)!.name)).join(" · ") || "Open session"}</p>
  ${btn("begin:" + l, "Start workout <span aria-hidden=true>→</span>", "primary launch")}</section>
- <div class=pair>${btn("begin:A", "Workout A")}${btn("begin:B", "Workout B")}</div>
- ${
-   d.exercises.some(
-     (e) =>
-       e.target === null &&
-       e.kind !== "Bodyweight" &&
-       Object.values(d.templates)
-         .flat()
-         .some((p) => p.id === e.id),
-   )
-     ? "<p class=hint>Set starting weights in Settings. Enter 0 for an empty bar.</p>"
-     : ""
- }
- ${charts(d, offset)}`;
+ <div class=pair>${btn("begin:A", "Workout A")}${btn("begin:B", "Workout B")}</div></div>`;
 }
 export const undo = (w: Draft) =>
   btn("undo", "↶ Undo", "quiet", w.undo ? "" : "disabled");

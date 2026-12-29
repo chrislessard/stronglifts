@@ -16,7 +16,7 @@ import {
   type Letter,
   type Choice,
 } from "./model";
-import { home, workout, lift, btn, esc, load } from "./view";
+import { home, historyScreen, workout, lift, btn, esc, load } from "./view";
 import {
   settings,
   field,
@@ -93,7 +93,9 @@ function render(reset = true) {
       : workout(data, w) + btn("backup", "Backup & restore", "quiet wide")
     : page === "settings"
       ? settings(data)
-      : home(data, offset);
+      : page === "history"
+        ? historyScreen(data, offset)
+        : home(data);
   schedule();
   if (reset) window.scrollTo(0, 0);
 }
@@ -303,8 +305,10 @@ document.addEventListener("click", (event) => {
     case "reload":
       location.reload();
       break;
+    case "history":
     case "settings":
     case "home":
+      offset = 0;
       page = act;
       render();
       break;
@@ -334,7 +338,6 @@ document.addEventListener("click", (event) => {
       );
       break;
     case "begin":
-      offset = 0;
       change((d) => begin(d, l));
       break;
     case "abortWorkout":

@@ -74,8 +74,7 @@ h2 {
 h3 {
   font-size: 18px;
 }
-main > h2,
-main > .row {
+main > h2 {
   margin: 22px 0 8px;
 }
 p {
@@ -221,11 +220,28 @@ em,
 .pair button {
   min-height: 51px;
 }
-.hint {
-  font-size: 14px;
-  margin: 13px 2px 0;
+nav {
+  display: flex;
+  gap: 6px;
+}
+nav .pill {
+  padding-inline: 12px;
+}
+@media (max-width: 359px) {
+  nav .pill {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 5px;
+  }
+}
+.start-panel {
+  margin-block: auto;
 }
 .charts {
+  margin-top: 18px;
   padding: 6px 12px;
 }
 .arrow {

@@ -10,7 +10,7 @@ A single-user, offline-capable training log. No account or server. The default A
 4. Choose the next target manually. Use Repeat for missed reps. Edit weight used changes the recorded load for the lift. Progression uses the original prescription. For an accessory the form shows the previous result separately from the editable next load.
 5. Complete workout saves finished lifts and rotates even if none were finished. Confirmed abort discards the draft. Undo covers one recent action before save or abort.
 
-Charts show the last load used per local Monday–Sunday week. Use the arrows to page through weeks and tap a point for details. Gaps indicate no observation. The heading shows the latest performance across the log.
+Open History beside Settings for charts and the session log. Charts show the last load used per local Monday–Sunday week. Use the arrows to page through weeks and tap a point for details. Gaps indicate no observation. The heading shows the latest performance across the log.
 
 ## Run and verify
 
